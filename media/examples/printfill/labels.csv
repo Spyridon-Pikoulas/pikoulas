@@ -1,0 +1,4 @@
+FilenameID,QRPayload,BarcodeValue,Caption
+sample-00001,https://example.com/items/00001,00001,Item 00001
+sample-00002,Είδος 00002,00002,Δείγμα 00002
+sample-00003,https://example.com/items/00003,00003,Item 00003
