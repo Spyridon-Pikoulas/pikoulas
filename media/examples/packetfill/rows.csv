@@ -1,0 +1,4 @@
+RecordId,Name,Identifier,Agree,Nationality,Radio,Date
+row-0001,Zoë García,00042,TRUE,French,1,20261018
+row-0002,Μαρία Νικολάου,00007,FALSE,German,2,20261019
+row-0003,Renée O’Connor,00123,,Unknown,,20261020

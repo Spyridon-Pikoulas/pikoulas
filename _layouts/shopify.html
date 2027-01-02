@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} &middot; Spyridon Pikoulas</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="{% if page.app == "countwise" %}#dadfe3{% elsif page.app == "kitstock" %}#e0d9e0{% elsif page.app == "twinstock" %}#d9deda{% elsif page.app == "stockfeed" %}#e1dbd2{% elsif page.app == "rollback" %}#dfe0d4{% elsif page.app == "leakwatch" %}#dcd9d4{% else %}#e6dcd4{% endif %}" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="{% if page.app == "countwise" %}#11151c{% elsif page.app == "kitstock" %}#16121b{% elsif page.app == "twinstock" %}#101817{% elsif page.app == "stockfeed" %}#161310{% elsif page.app == "rollback" %}#13150f{% elsif page.app == "leakwatch" %}#131315{% else %}#191214{% endif %}" media="(prefers-color-scheme: dark)">
+  {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+  <link rel="canonical" href="https://spikoulas.com{{ page.url }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/geologica.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/shopify.css">
+</head>
+<body class="theme-shopify app{% if page.app %} {{ page.app }}{% endif %}">
+  <header class="top"><a class="brand" href="/">Spyridon Pikoulas</a><nav><a href="/extensions/"{% if page.theme == "extensions" %} aria-current="page"{% endif %}>Chrome extensions</a><a href="/addons/"{% if page.theme == "addons" %} aria-current="page"{% endif %}>Workspace add-ons</a><a href="/shopify/"{% if page.theme == "shopify" %} aria-current="page"{% endif %}>Shopify apps</a><a href="/apps/"{% if page.theme == "apps" %} aria-current="page"{% endif %}>iPhone apps</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></header>
+  <main{% if page.manual %} class="page"{% endif %}>
+    {{ content }}
+    <footer>&copy; 2027 Spyridon Pikoulas &middot; <a href="mailto:support@spikoulas.com">support@spikoulas.com</a><br>Visits are counted with Cloudflare Web Analytics: no cookies, no personal data.</footer>
+  </main>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "144675fa85a1444d83cac60f54b508ae"}'></script>
+</body>
+</html>

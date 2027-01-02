@@ -1,0 +1,109 @@
+---
+layout: null
+permalink: /blocklist/checker/
+title: "Shopify blocklist checker"
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#d6e2e1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a272c" media="(prefers-color-scheme: dark)">
+  <title>Free Shopify blocklist checker · Stoplist</title>
+  <meta name="description" content="Prepare a list of emails and phone numbers to block at Shopify checkout. Find duplicates, review skipped lines and copy clean batches for Stoplist.">
+  <link rel="canonical" href="https://spikoulas.com/blocklist/checker/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/geologica.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blocklist/checker.css">
+  <script type="module" src="/blocklist/checker.js"></script>
+</head>
+<body class="theme-shopify">
+  <header class="top">
+    <a class="brand" href="/">Spyridon Pikoulas</a>
+    <nav><a href="/blocklist/">About Stoplist</a></nav>
+  </header>
+  <main class="page">
+    <p class="crumb"><a href="/blocklist/">Stoplist</a> / Free tool</p>
+    <h1>Shopify blocklist checker</h1>
+    <p class="lead">Find duplicates and invalid contacts before importing your list into Stoplist.</p>
+    <div class="checker">
+      <div class="privacy">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>
+        <span>This checker runs in your browser. It never uploads or saves your list.</span>
+      </div>
+      <noscript>Turn on JavaScript to check contacts on this device.</noscript>
+      <div id="draft">
+        <div class="bar">
+          <label for="contacts">Emails or phone numbers</label>
+          <button type="button" class="link" id="sample" disabled>Try a sample</button>
+        </div>
+        <p id="help">One contact per line, up to 10,000. Leave out names and column headings.</p>
+        <textarea id="contacts" disabled autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="help" rows="6" placeholder="buyer@example.com&#10;+1 202 555 0142"></textarea>
+        <p id="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="primary" id="check" disabled>Check list</button>
+          <button type="button" id="reset" disabled>Clear</button>
+        </div>
+      </div>
+      <div id="results" hidden>
+        <div class="bar">
+          <h2 tabindex="-1" id="heading">List review</h2>
+          <div class="actions">
+            <button type="button" id="edit" class="link">Edit list</button>
+            <button type="button" id="clear" class="link">Clear</button>
+          </div>
+        </div>
+        <div id="stats">
+          <div><strong id="valid"></strong>Unique</div>
+          <div><strong id="duplicates"></strong>Repeats</div>
+          <div><strong id="invalid"></strong>Invalid</div>
+        </div>
+        <p id="fit"></p>
+        <div class="bar">
+          <label for="filter">Masked contacts</label>
+          <select id="filter">
+            <option value="all">All lines</option>
+            <option value="skipped">Skipped only</option>
+            <option value="new">Unique only</option>
+          </select>
+        </div>
+        <table aria-label="Contact review">
+          <thead><tr><th>Line</th><th>Contact</th><th>Result</th></tr></thead>
+          <tbody id="lines"></tbody>
+        </table>
+        <div class="bar" id="pager">
+          <button type="button" id="prev">Previous</button>
+          <span id="position" aria-live="polite"></span>
+          <button type="button" id="next">Next</button>
+        </div>
+        <div id="export">
+          <h3>Copy for <a href="https://apps.shopify.com/stoplist?utm_source=spikoulas.com&amp;utm_medium=checker" target="_blank" rel="noopener noreferrer">Stoplist</a></h3>
+          <p>Each batch contains up to 500 original, unmasked contacts. Only the first occurrence of each valid contact is included.</p>
+          <div class="actions">
+            <select id="batch" aria-label="Batch to copy"></select>
+            <button type="button" id="copy" class="primary">Copy batch</button>
+          </div>
+          <p id="copied" role="status"></p>
+          <textarea id="manual" hidden readonly autocomplete="off" spellcheck="false" rows="4" aria-label="Unmasked batch for manual copying"></textarea>
+        </div>
+      </div>
+    </div>
+    <p class="note">The checker has no access to your store. It cannot see existing blocks or change checkout. Clearing the list leaves your clipboard alone.</p>
+    <h2>How to block emails and phone numbers in bulk at Shopify checkout</h2>
+    <ol>
+      <li>Paste one column above. Review the masked results against the line numbers in your original list.</li>
+      <li>Copy a batch. In Stoplist, choose <strong>Import a list of emails or phone numbers</strong> and paste it. Select <strong>Preview list</strong> to check which contacts are already blocked.</li>
+      <li>Tick the box to confirm, then choose <strong>Block</strong> to add the new entries. Repeat for each batch. If blocking is off, enable Stoplist in <strong>Settings → Checkout → Checkout rules</strong>.</li>
+    </ol>
+    <p>Stoplist ignores email plus tags and Gmail dots. It compares up to the last nine digits of phone numbers. Check shared numbers before blocking anyone.</p>
+    <p>Free holds 25 entries. Pro holds 6,000 for $7.99 a month or $79 a year, with a 7-day free trial.</p>
+    <a class="buy" href="https://apps.shopify.com/stoplist?utm_source=spikoulas.com&amp;utm_medium=checker" target="_blank" rel="noopener noreferrer">Get Stoplist on the Shopify App Store ↗</a>
+    <footer>© 2027 Spyridon Pikoulas · <a href="/blocklist/">About Stoplist</a> · <a href="/privacy/blocklist/">Privacy policy</a></footer>
+  </main>
+</body>
+</html>
